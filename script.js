@@ -106,7 +106,7 @@ levels.splice(15, 0, {
 levels.splice(16, 0, {
   name: "supernova",
   victors: [
-    { name: "KingToller",  video: "https://www.youtube.com/embed/FJbzta26e34" },
+    { name: "KingToller",  video: "https://www.youtube.com/embed/pKieyPHWLGY" },
   ]
 });
 levels.splice(17, 0, {
