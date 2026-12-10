@@ -23,7 +23,7 @@ async function loadLevels() {
   allLevels.sort((a, b) => a.position - b.position);
   for (const level of allLevels) {
     demons.innerHTML += `
-      <iframe src="${level.videoEmbed}" width="640" height="360" id="video${index}"></iframe>
+      <iframe src="${level.videoEmbed}" width="640" height="360" id="video${index}" loading="lazy"></iframe>
       <h2>${index}.  ${level.name} (#${level.position})</h2>
       <p>verifier: ${level.player}</p>
     `;
