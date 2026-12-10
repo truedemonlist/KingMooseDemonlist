@@ -1,8 +1,11 @@
 const demons = document.getElementById("demons");
-const files = ["./players/1.json", "./players/2.json", "./players/4.json", "./players/5.json"];
+const files = ["./players/1.json", "./players/2.json", "./players/4.json", "./players/5.json", "./players/6.json", "./players/7.json", "./players/8.json"];
+
+let index = 1;
+
+const allLevels = [];
 
 async function loadLevels() {
-  const allLevels = [];
   const seen = new Set();
 
   for (const file of files) {
@@ -18,13 +21,13 @@ async function loadLevels() {
   }
 
   allLevels.sort((a, b) => a.position - b.position);
-
   for (const level of allLevels) {
     demons.innerHTML += `
-      <h2>${level.name} (#${level.position})</h2>
+      <iframe src="${level.videoEmbed}" width="640" height="360" id="video${index}"></iframe>
+      <h2>${index}.  ${level.name} (#${level.position})</h2>
       <p>verifier: ${level.player}</p>
-      <iframe src="${level.videoEmbed}" width="640" height="360" id="video"></iframe>
     `;
+    index++;
   }
 }
 
