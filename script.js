@@ -1,5 +1,5 @@
 const demons = document.getElementById("demons");
-const files = ["./players/1.json", "./players/2.json", "./players/3.json", "./players/4.json", "./players/5.json"];
+const files = ["./players/1.json", "./players/2.json", "./players/4.json", "./players/5.json"];
 
 async function loadLevels() {
   const allLevels = [];
