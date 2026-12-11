@@ -8,47 +8,32 @@
 </head>
 <body>
     <div id="top">
-        <h1>KingMoose Demonlist</h1>
         <button id="dl" onclick="window.location.href='../'">list</button>
         <button id="lb">leaderboard</button>
     </div>
     <div id="leaderboard">
         <h1>aredl points (pack points not included)</h1>
-        <div class="avenuwe">
-            <img src="/flags/usa.png" width = 5%>
-            <h2>1. avenuwe: 427</h2>
-        </div>
-        <div class="oli">
-            <img src="/flags/uk.png" width = 5%>
-            <h2>2. 0l1_.: 309</h2>
-        </div>
-        <div class="frost3dyt">
-            <img src="/flags/au.png" width = 5%>
-            <h2>3. frost3dyt: 247</h2>
-        </div>
-        <div class="trenaxy">
-            <img src="/flags/finland.png" width = 5%>
-            <h2>4. Trenaxy: 213</h2>
-        </div>
-        <div class="macchstro">
-            <img src="/flags/au.png" width = 5%>
-            <h2>5. macchstro: 154</h2>
-        </div>
-        <div class="kingmoose">
-            <img src="/flags/au.png" width = 5%>
-            <h2>6. kingmoose_yt: 90</h2>
-        </div>
-        <div class="mate">
-            <img src="/flags/au.png" width = 5%>
-            <h2>7. mate2920: 65</h2>
-        </div>
     </div>
 </body>
-    <style>
-        .avenuwe, .trenaxy, .oli, .frost3dyt, .kingmoose, .mate, .macchstro {
-            display: flex;
-            align-items: center;
-        }
-    </style>
-    <script src="script.js"></script>
+    <script>
+      users = [];
+      async function getUserPoints(user) {
+        const response = await fetch(`https://api.aredl.net/v2/api/aredl/profile/${user}`);
+        userData = await response.json();
+        console.log(Math.trunc(userData.rank.total_points * 0.1));
+        users.push(userData);
+        users.sort((a, b) => b.rank.total_points - a.rank.total_points);
+        leaderboard.innerHTML = "<h1>aredl points (pack points not included)</h1>";
+        users.forEach((user, index) => {
+           leaderboard.innerHTML += `<h2>${index + 1}.  ${user.username}: ${Math.trunc(user.rank.total_points * 0.1)}</h2>`;
+        });
+      }
+      getUserPoints("trenaxy");
+      getUserPoints("avenuwe");
+      getUserPoints("kingmoose_yt");
+      getUserPoints("0l1_.");
+      getUserPoints("mate2920");
+      getUserPoints("frost3dyt");
+      getUserPoints("macchstro");
+    </script>
 </html>
