@@ -19,6 +19,24 @@ async function loadLevels(user) {
   );
 }
 
+  let buttonSpawned = false;
+
+  let cards = [];
+  function openCard() {
+  demons.innerHTML =`
+  <button onclick="openCard()">open pack</button>
+  `
+  for (let i = 1; i <= 5; i++)
+  {
+    const random = allLevels[Math.floor(Math.random() * allLevels.length)].level;
+    demons.innerHTML += `
+    <h1>you pulled ${random.name}</h1>
+    `
+    cards.push(random.name);
+    console.log(cards);
+  }
+}
+
 async function main() {
   await loadLevels("trenaxy");
   await loadLevels("avenuwe");
@@ -39,11 +57,21 @@ async function main() {
     const embed = level.video_url
       .replace("watch?v=", "embed/")
       .replace("youtu.be/", "youtube.com/embed/")
+      if (location.pathname.endsWith("/demongacha.html")) {
+        if (!buttonSpawned) {
+          demons.innerHTML +=`
+          <button onclick="openCard()">open pack</button>
+          `
+          buttonSpawned = true;
+        }
+      }
+      else {
     demons.innerHTML += `
       <iframe src="${embed}" width="640" height="360" id="video${index}" loading="lazy" style="aspect-ratio: 16 / 9; max-width: 640px; width: 100%; height: auto;"></iframe>
       <h2>${index}.  ${level.level.name} (#${level.level.position})</h2>
       <p>verifier: ${level.verifier}</p>
     `;
+      }
     index++;
   }
   index = 1;
