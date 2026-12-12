@@ -3,18 +3,18 @@ const files = ["./players/1.json", "./players/2.json", "./players/4.json", "./pl
 
 let index = 1;
 const seen = new Set();
-
 const allLevels = [];
-async function loadLevels(user) {
+const victors = [];
 
+async function loadLevels(user) {
   const res = await fetch(`https://api.aredl.net/v2/api/aredl/profile/${user}`);
   const profile = await res.json();
-  const verifier = profile.username;
-
+  const victor = profile.username;
   allLevels.push(
     ...profile.records.map(record => ({
       ...record,
-      verifier: profile.username
+      victor: profile.username,
+      victoryDate: record.achieved_at
     }))
   );
 }
@@ -38,8 +38,8 @@ async function loadLevels(user) {
 }
 
 async function main() {
-  await loadLevels("trenaxy");
   await loadLevels("avenuwe");
+  await loadLevels("trenaxy");
   await loadLevels("kingmoose_yt");
   await loadLevels("0l1_.");
   await loadLevels("mate2920");
@@ -51,12 +51,17 @@ async function main() {
 
   console.log(allLevels);
 
-  allLevels.sort((a, b) => a.level.position - b.level.position);
+  allLevels.sort((a, b) => new Date(a.victoryDate) - new Date(b.victoryDate));
   demons.innerHTML = "";
+  const oldestLevels = [];
   for (const level of allLevels) {
     const key = level.level.name;
     if (seen.has(key)) continue;
     seen.add(key);
+    oldestLevels.push(level);
+  }
+  oldestLevels.sort((a, b) => a.level.position - b.level.position);
+  for (const level of oldestLevels) {
     const embed = level.video_url
       .replace("watch?v=", "embed/")
       .replace("youtu.be/", "youtube.com/embed/")
@@ -72,12 +77,13 @@ async function main() {
     demons.innerHTML += `
       <iframe src="${embed}" width="640" height="360" id="video${index}" loading="lazy" style="aspect-ratio: 16 / 9; max-width: 640px; width: 100%; height: auto;"></iframe>
       <h2>${index}.  ${level.level.name} (#${level.level.position})</h2>
-      <p>verifier: ${level.verifier}</p>
+      <h3>achieved at: ${level.achieved_at}</h6>
+      <p>verifier: ${level.victor}</p>
     `;
       }
     index++;
   }
   index = 1;
 }
-
 main();
+
