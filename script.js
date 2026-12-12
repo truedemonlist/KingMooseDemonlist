@@ -45,6 +45,9 @@ async function main() {
   await loadLevels("mate2920");
   await loadLevels("frost3dyt");
   await loadLevels("macchstro");
+  await loadLevels("rylanglukeplays");
+  await loadLevels("wishigd");
+  await loadLevels("sci34");
 
   console.log(allLevels);
 
