@@ -7,7 +7,7 @@ const allLevels = [];
 const victors = [];
 
 async function loadLevels(user) {
-  const res = await fetch(`https://api.aredl.net/v2/api/aredl/profile/${user}`);
+  const res = await fetch(`https://api.aredl.net/v2/api/classic/profile/user/${user}`);
   const profile = await res.json();
   const victor = profile.username;
   allLevels.push(
@@ -38,8 +38,8 @@ async function loadLevels(user) {
 }
 
 async function main() {
-  await loadLevels("avenuwe");
   await loadLevels("trenaxy");
+  await loadLevels("avenuwe");
   await loadLevels("kingmoose_yt");
   await loadLevels("0l1_.");
   await loadLevels("mate2920");
