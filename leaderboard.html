@@ -27,7 +27,7 @@
     <script>
       users = [];
       async function getUserPoints(user, flag) {
-        const response = await fetch(`https://api.aredl.net/v2/api/aredl/profile/${user}`);
+        const response = await fetch(`https://api.aredl.net/v2/api/classic/profile/user/${user}`);
         userData = await response.json();
         userData.flag = flag;
         console.log(Math.trunc(userData.rank.total_points * 0.1));
