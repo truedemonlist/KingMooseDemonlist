@@ -47,6 +47,7 @@ async function main() {
   await loadLevels("macchstro");
   await loadLevels("rylanglukeplays");
   await loadLevels("wishigd");
+  await loadlevels("alhogd");
 
   console.log(allLevels);
 
