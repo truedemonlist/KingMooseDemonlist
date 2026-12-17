@@ -57,6 +57,9 @@ async function main() {
     const key = level.level.name;
     if (seen.has(key)) continue;
     seen.add(key);
+    if (level.level.position == null) {
+      level.level.position = "pending";
+    }
     oldestLevels.push(level);
   }
   oldestLevels.sort((a, b) => a.level.position - b.level.position);
